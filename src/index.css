@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-sand-50: #fcf9f4;
+  --color-sand-100: #f6f1e7;
+  --color-sand-200: #ede4d5;
+  --color-sand-300: #d9cebc;
+  --color-sand-400: #bfa98e;
+
+  --color-earth-600: #8b5e3c;
+  --color-earth-700: #5e4d42;
+  --color-earth-800: #3d2d23;
+  --color-earth-900: #2a1f19;
+  --color-earth-950: #1b130f;
+
+  --color-cobalt-50: #eef4fb;
+  --color-cobalt-100: #dce7f5;
+  --color-cobalt-600: #1e4e8c;
+  --color-cobalt-700: #163b6b;
+  --color-cobalt-800: #102b4f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-sand-100);
+    color: var(--color-earth-900);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt-600);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural grid texture for editorial bands */
+.sand-grid {
+  background-image: linear-gradient(
+      to right,
+      rgba(94, 77, 66, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(94, 77, 66, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
